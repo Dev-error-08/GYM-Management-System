@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Log In Form</title>
+  <style>
+    /* General Body Styling */
+    body {
+      background-image: url('bgimage.jpg'); /* Use the provided image as background */
+      background-size: cover;
+      background-position: center;
+      font-family: 'Arial', sans-serif;
+      color: #fff; /* White text for better contrast */
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* Overlay to darken the background for better readability */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+      z-index: -1;
+    }
+
+    /* Form Container Styling */
+    form {
+      background: rgba(255, 255, 255, 0.1); /* Semi-transparent white background */
+      padding: 40px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px); /* Blur effect for a modern look */
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      width: 400px;
+      max-width: 90%;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.2); /* Light border for contrast */
+    }
+
+    /* Title Styling */
+    caption {
+      font-family: 'Monotype Corsiva', cursive;
+      font-size: 40px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      display: block;
+      color: #FFD700; /* Gold color for a premium look */
+    }
+
+    /* Input Field Styling */
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.3); /* Light border */
+      border-radius: 8px;
+      margin-top: 5px;
+      transition: border-color 0.3s ease;
+      background: rgba(255, 255, 255, 0.1); /* Semi-transparent white background */
+      color: #fff; /* White text */
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: #FFD700; /* Highlight input fields on focus */
+      outline: none;
+    }
+
+    /* Placeholder Styling */
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.7); /* Semi-transparent white placeholder */
+    }
+
+    /* Button Styling */
+    input[type="Submit"],
+    input[type="Reset"] {
+      width: 48%;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    input[type="Submit"] {
+      background-color: #FFD700; /* Gold color */
+      color: #000; /* Black text for contrast */
+    }
+
+    input[type="Submit"]:hover {
+      background-color: #FFC200; /* Darker gold on hover */
+      transform: translateY(-2px); /* Slight lift on hover */
+    }
+
+    input[type="Reset"] {
+      background-color: #E74C3C; /* Attractive red */
+      color: white;
+    }
+
+    input[type="Reset"]:hover {
+      background-color: #C0392B;
+      transform: translateY(-2px); /* Slight lift on hover */
+    }
+
+    /* Responsive Design */
+    @media (max-width: 480px) {
+      form {
+        padding: 20px;
+      }
+
+      caption {
+        font-size: 30px;
+      }
+
+      input[type="text"],
+      input[type="password"] {
+        font-size: 14px;
+      }
+
+      input[type="Submit"],
+      input[type="Reset"] {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form method="post" action="log.php">
+    <!-- Title -->
+    <caption>Log In Form</caption>
+
+    <!-- Form Table -->
+    <table>
+      <tr>
+        <td><label for="user">User Name</label></td>
+        <td><input type="text" id="user" name="user" placeholder="Enter your username"></td>
+      </tr>
+      <tr>
+        <td><label for="pass">Password</label></td>
+        <td><input type="password" id="pass" name="pass" placeholder="Enter your password"></td>
+      </tr>
+      <tr>
+        <td colspan="2" style="text-align: center;">
+          <input type="Submit" value="Log In">
+          <input type="Reset" value="Reset">
+        </td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>

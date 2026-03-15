@@ -1,0 +1,123 @@
+/* Sticky Navbar Wrapper */
+#mbmcpebul_wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: #858c67;
+  padding: 10px 0;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Navbar Menu List */
+#mbmcpebul_table {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#mbmcpebul_table li {
+  position: relative;
+  margin: 0 5px;
+}
+
+/* Navbar Links */
+#mbmcpebul_table li a {
+  display: block;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  background-color: transparent;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect on Links */
+#mbmcpebul_table li a:hover {
+  background-color: #ef0000;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Dropdown Menus */
+#mbmcpebul_table ul {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #131413;
+  border-radius: 0 0 6px 6px;
+  padding: 10px 0;
+  margin: 0;
+  list-style: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+#mbmcpebul_table li:hover ul {
+  display: block;
+}
+
+/* Dropdown Links */
+#mbmcpebul_table ul li a {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: normal;
+  white-space: nowrap;
+  transition: background-color 0.3s ease;
+}
+
+#mbmcpebul_table ul li a:hover {
+  background-color: #d68362;
+}
+
+/* Arrow for Dropdowns */
+#mbmcpebul_table div.arrow {
+  background-image: url(ebab_mbmcp_d.png);
+  background-repeat: no-repeat;
+  background-position: right center;
+}
+
+/* Cool Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  #mbmcpebul_wrapper {
+    padding: 5px 0;
+  }
+
+  #mbmcpebul_table {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #mbmcpebul_table li {
+    margin: 5px 0;
+  }
+
+  #mbmcpebul_table ul {
+    position: static;
+    display: none;
+    width: 100%;
+    text-align: center;
+  }
+
+  #mbmcpebul_table li:hover ul {
+    display: block;
+  }
+}

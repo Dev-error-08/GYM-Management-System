@@ -1,0 +1,67 @@
+<html>
+<head>
+    <title>Add Data</title>
+    <style type='text/css'>
+        .success-pop {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 1.2rem 2rem;
+            background: #e8f6ef;
+            border: 2px solid #2ecc71;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.2);
+            animation: popIn 0.4s ease-out;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2em;
+        }
+
+        .success-pop::before {
+            content: "✓";
+            color: #2ecc71;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: translate(-50%, -60%); }
+            100% { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        .success-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+<?php
+include_once("config.php");
+include("index.html");
+
+if(isset($_POST['Submit'])) {    
+    $gcd = mysqli_real_escape_string($mysqli, $_POST['t1']);
+    $gnam = mysqli_real_escape_string($mysqli, $_POST['t2']);
+    $gadd = mysqli_real_escape_string($mysqli, $_POST['t3']);
+    $gtype = mysqli_real_escape_string($mysqli, $_POST['t4']);
+    
+    $result = mysqli_query($mysqli, "INSERT INTO gym(gymcode,gymname,address,type) VALUES('$gcd','$gnam','$gadd','$gtype')");
+    
+    echo '
+    <div class="success-backdrop"></div>
+    <div class="success-pop">
+        <span>Data added successfully!</span>
+    </div>';
+}
+?>
+</body>
+</html>
